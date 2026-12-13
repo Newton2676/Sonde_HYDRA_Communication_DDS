@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 400" width="1300" height="400" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrowBlack" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#333333"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#326ce5"/>
+    </marker>
+    <marker id="arrowGrey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#777777"/>
+    </marker>
+  </defs>
+
+  <style>
+    .box { fill:#ffffff; stroke:#000000; stroke-width:1.5; rx:8; }
+    .hw  { fill:#f8cecc; stroke:#b85450; }
+    .bus { fill:#d5e8d4; stroke:#82b366; }
+    .cmd { fill:#fff2cc; stroke:#d6b656; }
+    .t1  { font-size:14px; font-weight:bold; }
+    .t2  { font-size:12px; fill:#444444; }
+    .lbl { font-size:11px; fill:#333333; }
+    .lblb{ font-size:11px; font-weight:bold; fill:#326ce5; }
+    .edge{ stroke:#333333; stroke-width:1.8; fill:none; marker-end:url(#arrowBlack); }
+    .lora{ stroke:#326ce5; stroke-width:3; fill:none; marker-end:url(#arrowBlue); }
+    .dash{ stroke:#777777; stroke-width:1.5; stroke-dasharray:6 4; fill:none; marker-end:url(#arrowGrey); }
+  </style>
+
+  <text x="40" y="32" font-size="18" font-weight="bold">Sonde HYDRA — chaîne de communication</text>
+
+  <!-- Commandes PC -->
+  <rect class="box cmd" x="850" y="55" width="190" height="56" rx="8"/>
+  <text x="945" y="78" text-anchor="middle" class="t1">Commandes PC</text>
+  <text x="945" y="96" text-anchor="middle" class="t2">START / ABORT</text>
+
+  <!-- Sonde -->
+  <rect class="box hw" x="40" y="200" width="190" height="80" rx="8"/>
+  <text x="135" y="232" text-anchor="middle" class="t1">Sonde ESP32</text>
+  <text x="135" y="252" text-anchor="middle" class="t2">capteurs + SX1262</text>
+
+  <!-- Station -->
+  <rect class="box hw" x="310" y="200" width="190" height="80" rx="8"/>
+  <text x="405" y="232" text-anchor="middle" class="t1">Station ESP32</text>
+  <text x="405" y="252" text-anchor="middle" class="t2">RX LoRa + WiFi/USB</text>
+
+  <!-- bridge -->
+  <rect class="box" x="580" y="200" width="190" height="80" rx="8"/>
+  <text x="675" y="232" text-anchor="middle" class="t1">bridge.py</text>
+  <text x="675" y="252" text-anchor="middle" class="t2">UDP :7667 / série 115200</text>
+
+  <!-- bus DDS -->
+  <rect class="box bus" x="850" y="200" width="190" height="80" rx="8"/>
+  <text x="945" y="232" text-anchor="middle" class="t1">Bus DDS</text>
+  <text x="945" y="252" text-anchor="middle" class="t2">Cyclone, UDP multicast</text>
+
+  <!-- live_plot -->
+  <rect class="box" x="1100" y="150" width="180" height="60" rx="8"/>
+  <text x="1190" y="175" text-anchor="middle" class="t1">live_plot.py</text>
+  <text x="1190" y="193" text-anchor="middle" class="t2">graphes temps réel</text>
+
+  <!-- logger -->
+  <rect class="box" x="1100" y="260" width="180" height="60" rx="8"/>
+  <text x="1190" y="285" text-anchor="middle" class="t1">logger_csv.py</text>
+  <text x="1190" y="303" text-anchor="middle" class="t2">CSV horodaté</text>
+
+  <!-- Flèches -->
+  <line class="lora" x1="232" y1="240" x2="306" y2="240"/>
+  <text x="269" y="222" text-anchor="middle" class="lblb">LoRa 915 MHz</text>
+  <text x="269" y="266" text-anchor="middle" class="lbl">trames $D/$S*XX</text>
+
+  <line class="edge" x1="502" y1="240" x2="576" y2="240"/>
+  <text x="539" y="228" text-anchor="middle" class="lbl">USB 115200 ou UDP :7667</text>
+
+  <line class="edge" x1="772" y1="240" x2="846" y2="240" marker-start="url(#arrowBlack)"/>
+  <text x="809" y="222" text-anchor="middle" class="lbl">SondeSample / SondeStatus ↑</text>
+  <text x="809" y="266" text-anchor="middle" class="lbl">SondeCommand ↓</text>
+
+  <line class="edge" x1="1042" y1="212" x2="1096" y2="182"/>
+  <text x="1069" y="168" text-anchor="middle" class="lbl">SondeSample</text>
+
+  <line class="edge" x1="1042" y1="252" x2="1096" y2="288"/>
+  <text x="1069" y="345" text-anchor="middle" class="lbl">SondeSample + SondeStatus</text>
+
+  <line class="dash" x1="945" y1="113" x2="945" y2="196"/>
+  <text x="958" y="160" class="lbl">topic SondeCommand</text>
+
+  <polyline class="dash" points="625,198 625,160 405,160 405,196"/>
+  <text x="515" y="152" text-anchor="middle" class="lbl">UDP :7668 → LoRa (commande)</text>
+</svg>
