@@ -293,6 +293,6 @@ trame par trame, poignée de main PING/PONG visible au bridge.
 
 ---
 
-Projet HYDRA (Proteus · DeVinci) — sonde MATE ROV. CR du 13/12, mise en
+Projet HYDRA (Proteus Group / HydroVinci) — sonde MATE ROV. Mise en
 œuvre de la proposition d'architecture de comm du 13/12 (UDP + DDS + IDL +
 Python + Matplotlib).
