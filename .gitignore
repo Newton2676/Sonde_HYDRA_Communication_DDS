@@ -1,0 +1,17 @@
+# Environnement Python
+.venv/
+__pycache__/
+*.pyc
+
+# Types générés depuis idl/sonde.idl (regénérer avec scripts/generate_types)
+python/generated/
+
+# Sorties
+logs/
+*.png
+
+# IDE / OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
