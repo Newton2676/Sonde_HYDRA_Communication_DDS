@@ -1,0 +1,52 @@
+// ===========================================================================
+// IDL de communication de la sonde HYDRA — source de vérité du format.
+//
+// Ce fichier décrit les types échangés sur le bus DDS (Eclipse Cyclone DDS,
+// transport UDP multicast). Depuis ce fichier on génère :
+//   - les types Python  : idlc -l py sonde.idl        (station PC)
+//   - plus tard, C/C++ : idlc -l c/cxx sonde.idl      (autres calculateurs)
+//
+// Schéma global de la chaîne de comm :
+//   Sonde (ESP32) --LoRa 915 MHz--> Station (ESP32)  --UDP/série--> PC
+//   PC : bridge -> bus DDS -> affichage Matplotlib / logger CSV / etc.
+//
+// Voir docs/format_paquets.md pour le format radio (ASCII + checksum XOR).
+// ===========================================================================
+
+module sonde
+{
+    /** Unité de la valeur de lumière transportée dans la trame. */
+    enum LightUnit
+    {
+        LUX,
+        VOLTS,
+        RAW
+    };
+
+    /** État de la machine à états de la mission de la sonde.
+        (mêmes noms que uans les trames radio, cf. docs/format_paquets.md) */
+    enum SondeState
+    {
+        INIT,
+        DESCENT,
+        HOLD,
+        ASCENT,
+        SURFACE,
+        FAULT
+    };
+
+    /** Un échantillon de mesures capteurs de la sonde (topic "SondeSample"). */
+    @final
+    struct SondeSample
+    {
+        string team_id;
+        /** Numéro d'é\]Z\H]ژݰꈜ\ȓPԑH
+^Ȉԓ̍ȊKȊ˃BȈ[ܚYۙYۙțۙȜٜNÂȈʊȕ[\țZ\ܚ[ۈHHY\ݜً[țZ[\٘ۛٙ\ș\Z\țH0ꜘ\݋Ȋ˃BȈ[ܚYۙYۙțۙȝۜ΃BȈʊȔٜܚ[ۈYۜݘ]\]YH[ȚԘH
+ԘH0舛Hݜ٘XيKȊ˃BȈۛ؝ٜܝ\ٗڜNÂȈʊȔۙۛٙ]\ș[țpꝜٜȊ0ꙝZ]HHHٜܚ[ۈȜȊڛʙʊKȊ˃BȈۛ؝\ێÂȈʊȕ[\0ꜘ]\وH	٘]H[șYܰ꜈ٛڝ\ˈ
+˃BȈۛ؝[\\؝\ٗ؎ÂȈʊȕ؛]\șH[ZpꜙK[܈	ݛڝ0ꈙۛЪYH\țYڝݛڝȊ˃BȈۛ؝YڝÂȈʊȕ[ڝ0ꈙHH؛]\șH[ZpꜙKȊ˃BȈYڝ[ڝYڝݛڝÂȈʊȕ؛YHؙ[Șܝ]Hٰ静H
+ذ阘ڛ]0ꈋșXݙʋȊ˃BȈݜڛو؝΃BȈNÂÂȈʊȰ❘]HHۛٙK[ݛޜꈘ]^؛ܚ][ۜș]0ꜚ[ٚ\]Y[Y[݃BȈ
+ܚXȈԛۙTݘ]\ȊKȊ˃BȈڛ؛BȈݜݘ݈ۛٙTݘ]\ÂȈÂȈݜڛوX[WڙÂȈۛٙTݘ]Hݘ]NÂȈʊȔܚ][ۈH\ݛۈ[ȉHH۝\ܙH
+Hٜ܋LHݝ0ꙊKȊ˃BȈۛ؝\ݛۗܘݎÂȈʊȕ[ܚ[ۈ؝\ڙH[ȝۛˈ
+˃BȈۛ؝؝\ޗݎÂȈʊȐڝș	ٜܙ]\ȊڝX؜]\ˈڝO[[ݙ]\ˈڝϜؙ[ȎȌHҊKȊ˃BȈ[ܚYۙYۙș\ܛܗٛY܎ÂȈʊȕ؛YHؙ[Șܝ]Hٰ静H
+ذ阘ڛ]0ꈋșXݙʋȊ˃BȈݜڛو؝΃BȈNÂÂȈʊȐۛ[X[ٙH[ݛްꙈHHݘ][ۈٜ܈HۛٙH
+ܚXȈԛۙPۛ[X[وʋȊ˃BȈڛ؛BȈݜݘ݈ۛٙPۛ[X[كBȈÂȈʊȐۛ[X[ٙH[ȝ^HȈԕTՈˈАӔՈˈԑTVHˈˋȊ˃BȈݜڛوۛ[X[َÂȈʊȔ\؛pꝜو0ꝙ[ݝY[HHۛ[X[ٙKȊ˃BȈۙțۙȜ\؛NÂȈNÂ߃B
